@@ -1,0 +1,7 @@
+Nested Loop  (cost=0.85..16.92 rows=1 width=96) (actual time=0.045..12.678 rows=500 loops=1)
+  ->  Index Scan using orders_customer_id_idx on orders  (cost=0.42..8.44 rows=10 width=48) (actual time=0.010..0.015 rows=10 loops=1)
+        Index Cond: (customer_id = 5)
+  ->  Index Scan using customers_pkey on customers  (cost=0.43..0.85 rows=1 width=48) (actual time=0.005..0.006 rows=1 loops=10)
+        Index Cond: (id = orders.customer_id)
+Planning Time: 0.234 ms
+Execution Time: 13.012 ms

@@ -1,0 +1,7 @@
+Sort  (cost=100234.56..100359.56 rows=50000 width=48) (actual time=234.567..256.789 rows=50000 loops=1)
+  Sort Key: orders.created_at
+  Sort Method: external merge  Disk: 12345kB
+  Buffers: shared hit=1200 read=800, temp read=1600 written=1600
+  ->  Seq Scan on orders  (cost=0.00..18584.00 rows=50000 width=48) (actual time=0.012..45.678 rows=50000 loops=1)
+Planning Time: 0.345 ms
+Execution Time: 267.890 ms

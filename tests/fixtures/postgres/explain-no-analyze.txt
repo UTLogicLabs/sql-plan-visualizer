@@ -1,0 +1,2 @@
+Seq Scan on orders  (cost=0.00..18584.00 rows=49821 width=48)
+  Filter: (customer_id = 5)

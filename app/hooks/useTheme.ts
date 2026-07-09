@@ -1,15 +1,16 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 
 export type Theme = "light" | "dark";
 
 const THEME_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
-export function useTheme() {
-  const [theme, setThemeState] = useState<Theme>("light");
+function getInitialTheme(): Theme {
+  if (typeof document === "undefined") return "light";
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
+}
 
-  useEffect(() => {
-    setThemeState(document.documentElement.classList.contains("dark") ? "dark" : "light");
-  }, []);
+export function useTheme() {
+  const [theme, setThemeState] = useState<Theme>(getInitialTheme);
 
   const applyTheme = useCallback((next: Theme) => {
     document.documentElement.classList.toggle("dark", next === "dark");

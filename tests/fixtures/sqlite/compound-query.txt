@@ -1,0 +1,6 @@
+QUERY PLAN
+|--COMPOUND QUERY
+|  |--LEFT-MOST SUBQUERY
+|  |  `--SCAN TABLE orders
+|  `--UNION USING TEMP B-TREE
+|     `--SCAN TABLE archived_orders

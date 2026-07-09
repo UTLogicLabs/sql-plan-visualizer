@@ -1,0 +1,3 @@
+QUERY PLAN
+|--SEARCH orders USING INDEX idx_orders_customer_id (customer_id=?)
+`--SEARCH customers USING INTEGER PRIMARY KEY (rowid=?)

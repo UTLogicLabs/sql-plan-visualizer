@@ -1,0 +1,5 @@
+Index Scan using orders_pkey on orders  (cost=0.42..8.44 rows=1 width=48) (actual time=0.020..0.021 rows=1 loops=1)
+  Index Cond: (id = 42)
+  Filter: (status = 'shipped'::text)
+Planning Time: 0.089 ms
+Execution Time: 0.045 ms
