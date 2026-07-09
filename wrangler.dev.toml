@@ -1,0 +1,11 @@
+name = "sql-plan-visualizer"
+compatibility_date = "2025-01-01"
+main = "workers/app.ts"
+
+[vars]
+ENVIRONMENT = "development"
+
+[[d1_databases]]
+binding = "PLANS_DB"
+database_name = "plans-db"
+database_id = "REPLACE_WITH_WRANGLER_D1_CREATE_OUTPUT"
