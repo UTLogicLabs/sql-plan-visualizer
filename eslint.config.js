@@ -45,6 +45,7 @@ export default tseslint.config(
       ".react-router/**",
       ".wrangler/**",
       "node_modules/**",
+      "public/icons/sprite.svg",
       "worker-configuration.d.ts",
     ],
   }

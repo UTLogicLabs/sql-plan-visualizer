@@ -11,6 +11,7 @@ import type { Route } from "./+types/root";
 import "./app.css";
 import { Nav } from "~/components/Nav";
 import { Footer } from "~/components/Footer";
+import { ServerThemeContext, type Theme } from "~/hooks/useTheme";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -43,7 +44,8 @@ const THEME_BOOT_SCRIPT = `
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const data = useLoaderData<typeof loader>() as { theme: string | null } | undefined;
-  const htmlClassName = data?.theme === "dark" ? "dark" : undefined;
+  const serverTheme: Theme | null = data?.theme === "dark" || data?.theme === "light" ? data.theme : null;
+  const htmlClassName = serverTheme === "dark" ? "dark" : undefined;
 
   return (
     <html lang="en" className={htmlClassName}>
@@ -55,9 +57,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
       </head>
       <body className="bg-background text-foreground font-sans antialiased flex flex-col min-h-screen">
-        <Nav />
-        <div className="flex-1">{children}</div>
-        <Footer />
+        <ServerThemeContext.Provider value={serverTheme}>
+          <Nav />
+          <div className="flex-1">{children}</div>
+          <Footer />
+        </ServerThemeContext.Provider>
         <ScrollRestoration />
         <Scripts />
       </body>
