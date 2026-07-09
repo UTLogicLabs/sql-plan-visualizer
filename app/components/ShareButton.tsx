@@ -8,7 +8,7 @@ interface ShareButtonProps {
 
 export function ShareButton({ rawText, dialect }: ShareButtonProps) {
   return (
-    <Form method="post">
+    <Form method="post" action="?index">
       <input type="hidden" name="rawText" value={rawText} />
       <input type="hidden" name="dialect" value={dialect} />
       <button
