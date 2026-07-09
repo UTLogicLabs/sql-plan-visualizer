@@ -1,6 +1,17 @@
 import type { PlanNode } from "~/lib/parsers/types";
+import { walkPlanTree } from "~/lib/parsers/types";
 
 export type ColorMode = "cost" | "mismatch";
+
+export function findMaxCost(root: PlanNode): number {
+  let max = 0;
+  walkPlanTree(root, (node) => {
+    if (node.estimatedCost && node.estimatedCost.total > max) {
+      max = node.estimatedCost.total;
+    }
+  });
+  return max;
+}
 
 const MUTED_COLOR = "oklch(90% 0.01 260)";
 
